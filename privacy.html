@@ -15,12 +15,13 @@
 <body>
 <header class="topbar"><a class="brand" href="./#home"><span class="brand-tile">中</span><span class="brand-txt"><span>Mahjong <b>Nusantara</b></span><small class="brand-by">by emires one</small></span></a></header>
 <main class="policy">
-  <p class="eyebrow">Berlaku sejak 7 November 2026</p>
+  <p class="eyebrow">Berlaku sejak 31 Desember 2026</p>
   <h1>Kebijakan Privasi</h1>
-  <p>Mahjong Nusantara (mahjong.rupaone.io) adalah situs untuk belajar dan bermain mahjong. Halaman ini menjelaskan data apa yang kami simpan dan untuk apa.</p>
+  <p>Mahjong Nusantara (mahjong.rupaone.io) adalah situs dan aplikasi Android untuk belajar dan bermain mahjong. Permainan memakai poin yang tidak bisa dibeli, dijual, atau ditukar dengan uang maupun hadiah. Halaman ini menjelaskan data apa yang kami simpan dan untuk apa.</p>
 
   <h2>1. Tanpa login</h2>
-  <p>Kamu bisa belajar dan bermain tanpa akun. Untuk mode online, browser-mu menyimpan kode acak dan nama panggilan agar kamu bisa kembali ke kursi yang sama bila koneksi terputus. Data ini tidak dikaitkan dengan identitasmu.</p>
+  <p>Kamu bisa belajar, menonton simulasi, memakai Alat Meja, dan mencoba satu permainan Main vs Mesin tanpa akun. Pengaturan dan hasil permainan coba itu hanya disimpan di perangkatmu; hasilnya terkirim ke akunmu bila kemudian kamu masuk. Main vs Mesin berikutnya dan mode Online memerlukan akun.</p>
+  <p>Server mencatat log akses biasa (alamat IP, waktu, halaman, jenis browser) untuk keamanan dan menghitung jumlah pengunjung.</p>
 
   <h2>2. Saat masuk dengan Google</h2>
   <p>Jika kamu memilih “Masuk dengan Google”, kami menerima dan menyimpan dari Google:</p>
@@ -33,22 +34,27 @@
   <h2>3. Data permainan</h2>
   <p>Selama login, kami mencatat hasil sesi Main vs Mesin dan Online: hasil setiap hand, fan, skor, peringkat, serta ringkasan keputusan (misalnya buangan yang menjauhkan dari Ting atau Hu yang terlewat). Data ini dipakai <b>hanya</b> untuk menampilkan statistik, riwayat, dan saran perbaikan di halaman Profil-mu.</p>
 
-  <h2>4. Penyimpanan &amp; keamanan</h2>
+  <p>Di mode Online, nama alias dan pesan chat-mu terlihat oleh pemain lain di room yang sama. Pesan chat tidak disimpan di database dan hilang saat room ditutup.</p>
+
+  <h2>4. Scan foto kartu (opsional)</h2>
+  <p>Bila kamu memilih <i>Kamera</i> atau <i>Galeri</i> di Alat Meja, foto itu dikirim ke server kami lalu diteruskan ke <b>Anthropic</b> (layanan AI Claude) hanya untuk mengenali kartunya. Kami tidak menyimpan fotonya dan tidak mengirim nama atau email-mu bersamanya. Sebaiknya foto hanya memuat kartu. Tanpa fitur ini, kartu tetap bisa diisi manual.</p>
+
+  <h2>5. Penyimpanan &amp; keamanan</h2>
   <ul>
     <li>Data disimpan di server kami sendiri (database SQLite). Koneksi dienkripsi (HTTPS).</li>
     <li>Untuk mencegah kehilangan data, server membuat salinan cadangan (backup) otomatis sekali sehari. Backup disimpan di server yang sama, hanya bisa diakses pengelola, dan otomatis terhapus setelah 14 hari.</li>
     <li>Sesi login memakai cookie khusus yang tidak bisa dibaca skrip situs (HttpOnly) dan berlaku 30 hari.</li>
-    <li>Kami tidak menjual, menyewakan, atau membagikan datamu ke pihak lain, dan tidak memasang iklan atau pelacak pihak ketiga.</li>
+    <li>Kami tidak menjual atau menyewakan datamu, tidak membagikannya ke pihak lain selain foto pada bagian 4, dan tidak memasang iklan atau pelacak pihak ketiga.</li>
   </ul>
 
-  <h2>5. Hak kamu</h2>
+  <h2 id="hapus-akun">6. Hak kamu &amp; hapus akun</h2>
   <ul>
     <li><b>Melihat data:</b> semua statistik dan riwayat terlihat di halaman Profil.</li>
-    <li><b>Menghapus data:</b> buka Profil → <i>Hapus akun &amp; semua riwayat</i>. Profil, sesi login, dan seluruh riwayatmu langsung dihapus permanen dari database. Salinan di backup harian ikut hilang paling lambat 14 hari kemudian, saat backup lama terhapus otomatis.</li>
+    <li><b>Menghapus akun Mahjong Nusantara dan datanya:</b> bisa langsung dari situs ini, tanpa aplikasi. <a href="./#profile">Buka Profil</a>, masuk dengan Google, lalu pilih <i>Hapus akun &amp; semua riwayat</i>. Profil, sesi login, dan seluruh riwayatmu langsung dihapus permanen dari database. Salinan di backup harian ikut hilang paling lambat 14 hari kemudian, saat backup lama terhapus otomatis.</li>
     <li><b>Mencabut akses Google:</b> kapan saja melalui <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">pengaturan akun Google</a>.</li>
   </ul>
 
-  <h2>6. Perubahan</h2>
+  <h2>7. Perubahan</h2>
   <p>Jika kebijakan ini berubah, tanggal di bagian atas akan diperbarui.</p>
 
   <p style="margin-top:30px"><a class="btn" href="./#profile">← Kembali ke Mahjong Nusantara</a></p>

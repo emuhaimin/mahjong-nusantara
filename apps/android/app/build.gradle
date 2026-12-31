@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+// The upload key stays outside the repository: ANDROID_KEYSTORE (path), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS.
+def keystore = System.getenv('ANDROID_KEYSTORE')
+
+android {
+    namespace 'io.rupaone.mahjong'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.rupaone.mahjong' // permanent once uploaded to Google Play; also in server/android.js
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (keystore) release {
+            storeFile file(keystore)
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS')
+            keyPassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keystore) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4'
+}

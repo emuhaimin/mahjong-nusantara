@@ -381,7 +381,7 @@ const Account = (() => {
         ${data.recent.length ? data.recent.map(sessionHTML).join('') : '<p class="muted">Belum ada sesi tercatat. Mainkan <a href="#play">Main vs Mesin</a> atau <a href="#online">Online</a> — hasilnya otomatis muncul di sini.</p>'}
       </section>
       <section class="card pf-danger"><h3>Data &amp; privasi</h3>
-        <p class="muted">Data disimpan di server mahjong.rupaone.io dan tidak dibagikan ke pihak lain. <a href="privacy.html" target="_blank" rel="noopener">Kebijakan privasi</a></p>
+        <p class="muted">Data akun dan permainan disimpan di server mahjong.rupaone.io dan tidak dibagikan ke pihak lain. <a href="privacy.html" target="_blank" rel="noopener">Kebijakan privasi</a></p>
         <button class="btn ghost" id="pf-delete">Hapus akun &amp; semua riwayat</button></section>`;
     $('#pf-logout').onclick = logout;
     $('#pf-alias').onclick = () => askAlias(false);

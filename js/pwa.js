@@ -3,7 +3,7 @@
 const PWA = (() => {
   const $$ = s => document.querySelectorAll(s);
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isApp = () => navigator.standalone === true ||
+  const isApp = () => mjnStoreApp || navigator.standalone === true ||
     matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches;
   const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
   let deferred = null, reloadPending = false;
@@ -100,6 +100,8 @@ const PWA = (() => {
   }
 
   function init() {
+    // aplikasi Play Store: kebijakan privasi dibuka di tab yang sama, supaya tanda aplikasinya tidak hilang
+    if (mjnStoreApp) document.addEventListener('click', e => { const a = e.target.closest('a[href^="privacy.html"]'); if (a) a.removeAttribute('target'); }, true);
     window.addEventListener('online', syncNet);
     window.addEventListener('offline', () => { syncNet(); if (window.FX) FX.toast('✈️ Kamu sedang offline — mode Belajar, vs Mesin & Simulasi tetap bisa dimainkan.'); });
     syncNet();
