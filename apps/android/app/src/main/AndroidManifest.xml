@@ -25,5 +25,10 @@
                 <data android:scheme="https" android:host="mahjong.rupaone.io" android:path="/" />
             </intent-filter>
         </activity>
+        <!-- Required: LauncherActivity enables this component right after opening the site, and Android stops the application
+             with an IllegalArgumentException when it is not declared. -->
+        <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity" android:exported="false">
+            <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="https://mahjong.rupaone.io/" />
+        </activity>
     </application>
 </manifest>
