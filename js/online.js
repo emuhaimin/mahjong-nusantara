@@ -310,9 +310,10 @@ const Online = (() => {
     const box = $('#on-chat');
     const open = $('#on-game').classList.contains('dr-open');
     const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 10;
-    box.innerHTML = S.chat.map(c => c.s < 0 ? `<div class="sys">${esc(c.text)}</div>` : `<div><b>${esc(c.n)}:</b> ${esc(c.text)}</div>`).join('');
+    const chat = mjnStoreApp ? S.chat.filter(c => c.s < 0) : S.chat;   // aplikasi Play Store: hanya kabar room
+    box.innerHTML = chat.map(c => c.s < 0 ? `<div class="sys">${esc(c.text)}</div>` : `<div><b>${esc(c.n)}:</b> ${esc(c.text)}</div>`).join('');
     if (atBottom) box.scrollTop = box.scrollHeight;
-    const last = S.chat.length ? S.chat[S.chat.length - 1].ts : 0;
+    const last = chat.length ? chat[chat.length - 1].ts : 0;
     if (seenChat < 0) seenChat = last;           // pesan lama saat baru masuk tidak dihitung
     const unread = !open && last > seenChat;
     const btn = document.querySelector('[data-drawer="on-drawer"]');

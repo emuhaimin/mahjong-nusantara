@@ -1,4 +1,13 @@
 /* fx.js — efek visual: notifikasi besar berkedip (CHOW/PONG/KONG/HU/ZIMO) & getar HP */
+/* Dibuka dari aplikasi Android Play Store (apps/android, alamat ?app=android)? Disimpan per tab, jadi browser biasa di HP
+   yang sama tidak terpengaruh. Di aplikasi: tanpa ajakan memasang, dan tanpa chat bebas (aturan Google Play tentang
+   tulisan buatan pengguna mewajibkan fitur lapor pemain & isi; belum ada di sini). */
+const mjnStoreApp = (() => {
+  let v = new URLSearchParams(location.search).get('app') === 'android';
+  try { if (v) sessionStorage.setItem('mjn-store', '1'); else v = sessionStorage.getItem('mjn-store') === '1'; } catch { }
+  document.documentElement.classList.toggle('store-app', v);
+  return v;
+})();
 const FX = (() => {
   const KIND = { 'CHOW!': 'chow', 'PONG!': 'pong', 'KONG!': 'kong', 'HU!': 'hu', 'ZIMO!': 'hu', 'BUNGA!': 'flower' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

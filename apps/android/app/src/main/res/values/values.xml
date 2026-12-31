@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mahjong Nusantara</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://mahjong.rupaone.io\"}}]</string>
+    <color name="hijau">#0C4630</color>
+    <color name="ikon">#0F5A3D</color>
+    <style name="Buka" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/buka</item>
+        <item name="android:statusBarColor">@color/hijau</item>
+        <item name="android:navigationBarColor">@color/hijau</item>
+    </style>
+</resources>

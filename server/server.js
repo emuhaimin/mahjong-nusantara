@@ -16,6 +16,7 @@ const { scanTiles, scanEnabled } = require('./scan');
 const { verifyGoogleIdToken, warmGoogleKeys } = require('./auth');
 const { summarize, sanitizeRecord } = require('./stats');
 const { adminStats, adminSet } = require('./adminstats');
+const { assetLinks } = require('./android');
 const { mjnComputeRp, mjnRankFromRp, mjnBadges } = require('../js/progress');
 
 const PORT = +process.env.PORT || 3000;
@@ -241,6 +242,7 @@ const server = http.createServer((req, res) => {
   if (BASE && url === BASE) { res.writeHead(301, { location: BASE + '/' }); return res.end(); }
   url = stripBase(url);
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end(`ok rooms=${rooms.size} store=${store.kind}`); }
+  if (url === '/.well-known/assetlinks.json') { res.writeHead(200, { ...SECURITY_HEADERS, 'content-type': 'application/json', 'cache-control': 'public, max-age=300' }); return res.end(JSON.stringify(assetLinks())); }
   if (url.startsWith('/api/')) { handleApi(req, res, url); return; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   if (url === '/') url = '/index.html';

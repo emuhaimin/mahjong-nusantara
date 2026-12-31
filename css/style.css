@@ -376,6 +376,7 @@ body.in-game .table{
 }
 /* sudah terpasang sebagai aplikasi: tidak perlu tombol layar penuh / pasang */
 .is-app [data-fullscreen],.is-app [data-install]{display:none!important}
+.store-app #on-chatform{display:none}
 /* cegah tarik-untuk-refresh & sorot biru saat mengetuk kartu di HP */
 html.in-game,body.in-game{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 
